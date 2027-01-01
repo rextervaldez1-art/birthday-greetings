@@ -7,39 +7,32 @@
 <title>Happy Birthday!</title>
 <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#ffc2d9; --card:#fff4f7; --ink:#2a0f30; --pink:#ff5c9a; --gold:#ffd166; }
+  :root { --bg:#ffc2d9; --card:#fff4f7; --ink:#2a0f30; --pink:#ff5c9a; }
   * { box-sizing:border-box; margin:0; padding:0; }
   body { background:var(--bg); color:#a8185a; font-family:Nunito,sans-serif; text-align:center; padding:24px 16px; }
-  h1 { font-family:Pacifico,cursive; font-weight:400; font-size:clamp(2.4rem,11vw,4.5rem); color:#d63a78; line-height:1.4; margin-top:8vh; }
   p { font-size:1.15rem; line-height:1.6; max-width:32rem; margin:12px auto; }
   button { background:var(--pink); color:var(--ink); border:0; border-radius:99px; padding:14px 28px; font:700 1.1rem Nunito,sans-serif; cursor:pointer; margin-top:20px; }
-  #videos { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:24px; max-width:900px; margin:40px auto; align-items:start; }
-  #videos[hidden] { display:none; }
-  figure { background:var(--card); color:#c2286a; padding:10px; border-radius:12px; }
-  video { width:100%; max-height:70vh; border-radius:6px; background:#000; display:block; }
-  figcaption { font-weight:700; padding:10px 4px 2px; }
   [hidden] { display:none !important; }
-  #envelope { position:relative; display:block; width:min(340px,90vw); aspect-ratio:3/2; margin:12vh auto 0; padding:0; border-radius:10px; background:var(--pink); overflow:hidden; }
+
+  #envelope { position:relative; display:block; width:min(340px,90vw); aspect-ratio:3/2; margin:12vh auto 0; padding:0; border-radius:10px; overflow:hidden; }
   #envelope::before { content:""; position:absolute; inset:0; background:#ff8fbc; clip-path:polygon(0 0,50% 58%,100% 0); transform-origin:top; transition:transform .6s; z-index:1; }
   #envelope span { position:absolute; left:50%; top:58%; transform:translate(-50%,-50%); font-size:2.6rem; z-index:2; }
   #envelope.open::before { transform:scaleY(0); }
   #hint { margin-top:20px; }
+
   #letter { background:var(--card); color:#c2286a; max-width:34rem; margin:32px auto; padding:28px 22px; border-radius:8px; text-align:left; }
-  #letter h1 { color:#d63a78; font-size:clamp(2rem,8vw,3rem); margin:0 0 12px; text-align:center; }
+  #letter h1 { font-family:Pacifico,cursive; font-weight:400; line-height:1.4; color:#d63a78; font-size:clamp(2rem,8vw,3rem); margin:0 0 12px; text-align:center; }
   #letter p { white-space:pre-line; margin:0; }
   #letter button { display:block; margin:24px auto 0; }
-  #videos { display:block; max-width:420px; }
-  #videos figure { animation:show .8s ease; }
+
+  #videos { max-width:min(380px,42vh); margin:40px auto; }
+  figure { background:var(--card); color:#c2286a; padding:10px; border-radius:12px; animation:show .8s ease; }
+  video { width:100%; aspect-ratio:9/16; object-fit:contain; border-radius:6px; background:#000; display:block; }
+  figcaption { font-weight:700; padding:10px 4px 2px; }
   @keyframes show { from { opacity:0; transform:translateX(40px); } to { opacity:1; transform:none; } }
   #videos button { margin:16px 6px 0; padding:10px 22px; }
   #videos button:disabled { opacity:.4; cursor:default; }
-  @media (prefers-reduced-motion:reduce) { #videos figure { animation:none; } }
-  #end { margin-top:28vh; animation:fadeEnd 2s ease; }
-  #end h2 { font-family:Pacifico,cursive; font-weight:400; font-size:clamp(3rem,16vw,6rem); line-height:1.4; }
-  @keyframes fadeEnd { from { opacity:0; transform:scale(.7); } to { opacity:1; transform:none; } }
-  @media (prefers-reduced-motion:reduce) { #end { animation:none; } }
-  #videos { max-width:min(380px, 42vh); }
-  #videos video { aspect-ratio:9/16; height:auto; max-height:none; object-fit:contain; }
+
   .side { display:none; }
   #videos:not([hidden]) ~ .side { display:inline-block; width:46%; max-width:240px; margin:24px 1.5% 0; vertical-align:top; }
   .side img { width:100%; aspect-ratio:3/4; object-fit:cover; background:var(--card); border:8px solid #fff; border-radius:14px; box-shadow:0 8px 20px #a8185a44; }
@@ -51,6 +44,11 @@
     .left { left:2vw; }
     .right { right:2vw; }
   }
+
+  #end { margin-top:28vh; animation:fadeEnd 2s ease; }
+  #end h2 { font-family:Pacifico,cursive; font-weight:400; font-size:clamp(3rem,16vw,6rem); line-height:1.4; }
+  @keyframes fadeEnd { from { opacity:0; transform:scale(.7); } to { opacity:1; transform:none; } }
+  @media (prefers-reduced-motion:reduce) { figure, #end { animation:none; } }
 </style>
 </head>
 <body>
@@ -63,8 +61,8 @@
   <button id="open">Watch greetings from your friends</button>
 </div>
 <div id="videos" hidden></div>
-<div class="side left"><img src="photos/photo1.jpg" alt="Birthday girl"><b>🎂 Happy Birthday 🎈</b></div>
-<div class="side right"><img src="photos/photo2.jpg" alt="Birthday girl"><b>🎉 Happy Birthday 🩷</b></div>
+<div class="side left"><img src="photos1.jpg" alt="Birthday girl"><b>🎂 Happy Birthday 🎈</b></div>
+<div class="side right"><img src="photos2.jpg" alt="Birthday girl"><b>🎉 Happy Birthday 🩷</b></div>
 <div id="end" hidden>
   <h2>The End</h2>
   <p>Happy birthday, babyy. I love you!</p>
@@ -99,11 +97,13 @@ const videos = [
 ];
 // =================================
 
-document.getElementById("title").textContent = "Happy Birthday, " + pangalan + "!";
-document.getElementById("message").textContent = mensahe;
+const $ = id => document.getElementById(id);
+const box = $("videos");
+const end = $("end");
+$("title").textContent = "Happy Birthday, " + pangalan + "!";
+$("message").textContent = mensahe;
 
-const box = document.getElementById("videos");
-videos.forEach(v => {
+const slides = videos.map(v => {
   const fig = document.createElement("figure");
   const vid = document.createElement("video");
   vid.src = v.file;
@@ -114,21 +114,15 @@ videos.forEach(v => {
   cap.textContent = v.from;
   fig.append(vid, cap);
   box.append(fig);
+  return fig;
 });
 
-// Isang video lang ang tutugtog sa isang pagkakataon
-box.addEventListener("play", e => {
-  box.querySelectorAll("video").forEach(v => { if (v !== e.target) v.pause(); });
-}, true);
-
-// Isa-isang video, may transition
-const slides = [...box.querySelectorAll("figure")];
 const back = document.createElement("button");
 const next = document.createElement("button");
 back.textContent = "Back";
-next.textContent = "Next";
 box.append(back, next);
 let current = 0;
+
 function showSlide(i) {
   current = i;
   slides.forEach((f, n) => {
@@ -138,8 +132,7 @@ function showSlide(i) {
   back.disabled = i === 0;
   next.textContent = i === slides.length - 1 ? "Finish" : "Next";
 }
-back.onclick = () => showSlide(current - 1);
-const end = document.getElementById("end");
+
 function showEnd() {
   slides[current].querySelector("video").pause();
   if (document.fullscreenElement) document.exitFullscreen();
@@ -147,40 +140,35 @@ function showEnd() {
   end.hidden = false;
   window.scrollTo(0, 0);
 }
+
+back.onclick = () => showSlide(current - 1);
 next.onclick = () => current === slides.length - 1 ? showEnd() : showSlide(current + 1);
+slides.forEach(f => f.querySelector("video").onended = () => next.onclick());
 
-// Kusang lilipat kapag natapos ang video
-slides.forEach((f, n) => {
-  f.querySelector("video").onended = () => {
-    if (n === slides.length - 1) showEnd();
-    else showSlide(n + 1);
-  };
-});
-
-document.getElementById("again").onclick = () => {
-  slides.forEach(f => { f.querySelector("video").currentTime = 0; });
+$("again").onclick = () => {
+  slides.forEach(f => f.querySelector("video").currentTime = 0);
   end.hidden = true;
   box.hidden = false;
   showSlide(0);
 };
-showSlide(0);
 
-document.getElementById("open").onclick = e => {
-  document.getElementById("letter").hidden = true;
+$("open").onclick = () => {
+  $("letter").hidden = true;
   box.hidden = false;
   window.scrollTo(0, 0);
 };
 
-const envelope = document.getElementById("envelope");
-envelope.onclick = () => {
-  envelope.classList.add("open");
-  envelope.disabled = true;
+$("envelope").onclick = () => {
+  $("envelope").classList.add("open");
+  $("envelope").disabled = true;
   setTimeout(() => {
-    envelope.hidden = true;
-    document.getElementById("hint").hidden = true;
-    document.getElementById("letter").hidden = false;
+    $("envelope").hidden = true;
+    $("hint").hidden = true;
+    $("letter").hidden = false;
   }, 800);
 };
+
+showSlide(0);
 </script>
 </body>
 </html>
