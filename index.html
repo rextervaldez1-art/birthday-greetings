@@ -61,8 +61,8 @@
   <button id="open">Watch greetings from your friends</button>
 </div>
 <div id="videos" hidden></div>
-<div class="side left"><img src="photos1.jpg" alt="Birthday girl"><b>🎂 Happy Birthday 🎈</b></div>
-<div class="side right"><img src="photos2.jpg" alt="Birthday girl"><b>🎉 Happy Birthday 🩷</b></div>
+<div class="side left"><img data-n="1" alt="Birthday girl"><b>🎂 Happy Birthday 🎈</b></div>
+<div class="side right"><img data-n="2" alt="Birthday girl"><b>🎉 Happy Birthday 🩷</b></div>
 <div id="end" hidden>
   <h2>The End</h2>
   <p>Happy birthday, babyy. I love you!</p>
@@ -96,6 +96,16 @@ const videos = [
   { file: "videos/friend6.mp4", from: "From Friend 6" },
 ];
 // =================================
+
+// Hahanapin ang picture sa iba't ibang posibleng pangalan
+document.querySelectorAll(".side img").forEach(img => {
+  const n = img.dataset.n;
+  const names = [`photos${n}.jpg`, `photos${n}.JPG`, `photos${n}.jpeg`, `photos${n}.png`,
+                 `photos/photo${n}.jpg`, `photos/photos${n}.jpg`, `photo${n}.jpg`];
+  let i = 0;
+  img.onerror = () => { if (++i < names.length) img.src = names[i]; };
+  img.src = names[0];
+});
 
 const $ = id => document.getElementById(id);
 const box = $("videos");
