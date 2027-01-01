@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Happy Birthday!</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#ffc2d9; --card:#fff4f7; --ink:#2a0f30; --pink:#ff5c9a; --gold:#ffd166; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:#a8185a; font-family:Nunito,sans-serif; text-align:center; padding:24px 16px; }
+  h1 { font-family:Pacifico,cursive; font-weight:400; font-size:clamp(2.4rem,11vw,4.5rem); color:#d63a78; line-height:1.4; margin-top:8vh; }
+  p { font-size:1.15rem; line-height:1.6; max-width:32rem; margin:12px auto; }
+  button { background:var(--pink); color:var(--ink); border:0; border-radius:99px; padding:14px 28px; font:700 1.1rem Nunito,sans-serif; cursor:pointer; margin-top:20px; }
+  #videos { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:24px; max-width:900px; margin:40px auto; align-items:start; }
+  #videos[hidden] { display:none; }
+  figure { background:var(--card); color:#c2286a; padding:10px; border-radius:12px; }
+  video { width:100%; max-height:70vh; border-radius:6px; background:#000; display:block; }
+  figcaption { font-weight:700; padding:10px 4px 2px; }
+  [hidden] { display:none !important; }
+  #envelope { position:relative; display:block; width:min(340px,90vw); aspect-ratio:3/2; margin:12vh auto 0; padding:0; border-radius:10px; background:var(--pink); overflow:hidden; }
+  #envelope::before { content:""; position:absolute; inset:0; background:#ff8fbc; clip-path:polygon(0 0,50% 58%,100% 0); transform-origin:top; transition:transform .6s; z-index:1; }
+  #envelope span { position:absolute; left:50%; top:58%; transform:translate(-50%,-50%); font-size:2.6rem; z-index:2; }
+  #envelope.open::before { transform:scaleY(0); }
+  #hint { margin-top:20px; }
+  #letter { background:var(--card); color:#c2286a; max-width:34rem; margin:32px auto; padding:28px 22px; border-radius:8px; text-align:left; }
+  #letter h1 { color:#d63a78; font-size:clamp(2rem,8vw,3rem); margin:0 0 12px; text-align:center; }
+  #letter p { white-space:pre-line; margin:0; }
+  #letter button { display:block; margin:24px auto 0; }
+  #videos { display:block; max-width:420px; }
+  #videos figure { animation:show .8s ease; }
+  @keyframes show { from { opacity:0; transform:translateX(40px); } to { opacity:1; transform:none; } }
+  #videos button { margin:16px 6px 0; padding:10px 22px; }
+  #videos button:disabled { opacity:.4; cursor:default; }
+  @media (prefers-reduced-motion:reduce) { #videos figure { animation:none; } }
+  #end { margin-top:28vh; animation:fadeEnd 2s ease; }
+  #end h2 { font-family:Pacifico,cursive; font-weight:400; font-size:clamp(3rem,16vw,6rem); line-height:1.4; }
+  @keyframes fadeEnd { from { opacity:0; transform:scale(.7); } to { opacity:1; transform:none; } }
+  @media (prefers-reduced-motion:reduce) { #end { animation:none; } }
+  #videos { max-width:min(380px, 42vh); }
+  #videos video { aspect-ratio:9/16; height:auto; max-height:none; object-fit:contain; }
+  .side { display:none; }
+  #videos:not([hidden]) ~ .side { display:inline-block; width:46%; max-width:240px; margin:24px 1.5% 0; vertical-align:top; }
+  .side img { width:100%; aspect-ratio:3/4; object-fit:cover; background:var(--card); border:8px solid #fff; border-radius:14px; box-shadow:0 8px 20px #a8185a44; }
+  .side b { display:block; font:400 1.7rem/1.6 Pacifico,cursive; color:#a8185a; margin-top:8px; }
+  .left { transform:rotate(-5deg); }
+  .right { transform:rotate(5deg); }
+  @media (min-width:800px) and (orientation:landscape) {
+    #videos:not([hidden]) ~ .side { position:fixed; top:16vh; width:27vw; max-width:360px; margin:0; }
+    .left { left:2vw; }
+    .right { right:2vw; }
+  }
+</style>
+</head>
+<body>
+
+<button id="envelope" aria-label="Open the letter"><span>💌</span></button>
+<p id="hint">You have a letter. Tap to open it.</p>
+<div id="letter" hidden>
+  <h1 id="title"></h1>
+  <p id="message"></p>
+  <button id="open">Watch greetings from your friends</button>
+</div>
+<div id="videos" hidden></div>
+<div class="side left"><img src="photos/photo1.jpg" alt="Birthday girl"><b>🎂 Happy Birthday 🎈</b></div>
+<div class="side right"><img src="photos/photo2.jpg" alt="Birthday girl"><b>🎉 Happy Birthday 🩷</b></div>
+<div id="end" hidden>
+  <h2>The End</h2>
+  <p>Happy birthday, babyy. I love you!</p>
+  <button id="again">Watch again</button>
+</div>
+
+<script>
+// ===== DITO KA LANG MAG-EDIT =====
+const pangalan = "Babyy";
+const mensahe = `Happy birthday, babyy!
+
+Today the world celebrates the day you were born, and I don't think it knows how lucky it is. I know how lucky I am.
+
+You are my favorite notification, my favorite voice, and my favorite person to do absolutely nothing with. Somehow an ordinary day turns into a good one the moment you're in it.
+
+I love the way you laugh, the way you care for people, and even the way you pretend you're not sleepy when you clearly are. I love the big things about you, and all the little things you probably don't notice.
+
+Thank you for staying, for understanding me, and for being my safe place. If I had to choose again, in any lifetime, I would still look for you.
+
+My wish for you is good health, a heart that feels light, and every dream you've been quietly praying for. And when life gets heavy, I hope you remember that you never have to carry it alone. I'm right here, cheering for you, today and on all the days after.
+
+I love you more than this letter can say.
+
+Forever yours`;
+const videos = [
+  { file: "videos/friend1.mp4", from: "From Anna" },
+  { file: "videos/friend2.mp4", from: "From Bea" },
+  { file: "videos/friend3.mp4", from: "From Carla" },
+  { file: "videos/friend4.mp4", from: "From Friend 4" },
+  { file: "videos/friend5.mp4", from: "From Friend 5" },
+  { file: "videos/friend6.mp4", from: "From Friend 6" },
+];
+// =================================
+
+document.getElementById("title").textContent = "Happy Birthday, " + pangalan + "!";
+document.getElementById("message").textContent = mensahe;
+
+const box = document.getElementById("videos");
+videos.forEach(v => {
+  const fig = document.createElement("figure");
+  const vid = document.createElement("video");
+  vid.src = v.file;
+  vid.controls = true;
+  vid.playsInline = true;
+  vid.preload = "metadata";
+  const cap = document.createElement("figcaption");
+  cap.textContent = v.from;
+  fig.append(vid, cap);
+  box.append(fig);
+});
+
+// Isang video lang ang tutugtog sa isang pagkakataon
+box.addEventListener("play", e => {
+  box.querySelectorAll("video").forEach(v => { if (v !== e.target) v.pause(); });
+}, true);
+
+// Isa-isang video, may transition
+const slides = [...box.querySelectorAll("figure")];
+const back = document.createElement("button");
+const next = document.createElement("button");
+back.textContent = "Back";
+next.textContent = "Next";
+box.append(back, next);
+let current = 0;
+function showSlide(i) {
+  current = i;
+  slides.forEach((f, n) => {
+    f.hidden = n !== i;
+    if (n !== i) f.querySelector("video").pause();
+  });
+  back.disabled = i === 0;
+  next.textContent = i === slides.length - 1 ? "Finish" : "Next";
+}
+back.onclick = () => showSlide(current - 1);
+const end = document.getElementById("end");
+function showEnd() {
+  slides[current].querySelector("video").pause();
+  if (document.fullscreenElement) document.exitFullscreen();
+  box.hidden = true;
+  end.hidden = false;
+  window.scrollTo(0, 0);
+}
+next.onclick = () => current === slides.length - 1 ? showEnd() : showSlide(current + 1);
+
+// Kusang lilipat kapag natapos ang video
+slides.forEach((f, n) => {
+  f.querySelector("video").onended = () => {
+    if (n === slides.length - 1) showEnd();
+    else showSlide(n + 1);
+  };
+});
+
+document.getElementById("again").onclick = () => {
+  slides.forEach(f => { f.querySelector("video").currentTime = 0; });
+  end.hidden = true;
+  box.hidden = false;
+  showSlide(0);
+};
+showSlide(0);
+
+document.getElementById("open").onclick = e => {
+  document.getElementById("letter").hidden = true;
+  box.hidden = false;
+  window.scrollTo(0, 0);
+};
+
+const envelope = document.getElementById("envelope");
+envelope.onclick = () => {
+  envelope.classList.add("open");
+  envelope.disabled = true;
+  setTimeout(() => {
+    envelope.hidden = true;
+    document.getElementById("hint").hidden = true;
+    document.getElementById("letter").hidden = false;
+  }, 800);
+};
+</script>
+</body>
+</html>
